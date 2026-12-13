@@ -1,0 +1,91 @@
+POST http://localhost:5000/api/products HTTP/1.1
+content-type: application/json
+
+ [
+  {
+    "productName": "Electric Kettle 1.5L",
+    "productCode": "HOME101",
+    "category": "Home Appliances",
+    "sellingPrice": 1299,
+    "purchasePrice": 850,
+    "gstRate": 18,
+    "stockQuantity": 15,
+    "unit": "PCS"
+  },
+  {
+    "productName": "Cotton Bath Towel",
+    "productCode": "TEXT101",
+    "category": "Textiles",
+    "sellingPrice": 450,
+    "purchasePrice": 280,
+    "gstRate": 5,
+    "stockQuantity": 60,
+    "unit": "PCS"
+  },
+  {
+    "productName": "Basmati Rice",
+    "productCode": "GROC101",
+    "category": "Groceries",
+    "sellingPrice": 180,
+    "purchasePrice": 130,
+    "gstRate": 5,
+    "stockQuantity": 100,
+    "unit": "KG"
+  },
+  {
+    "productName": "Ceramic Dinner Set (6 pcs)",
+    "productCode": "KITCH101",
+    "category": "Kitchenware",
+    "sellingPrice": 2200,
+    "purchasePrice": 1500,
+    "gstRate": 12,
+    "stockQuantity": 8,
+    "unit": "SET"
+  }
+]
+###
+GET http://localhost:5000/api/products
+###
+GET http://localhost:5000/api/products/6b1e317ab557fb51432b6b21
+###
+POST http://localhost:5000/api/Invoices HTTP/1.1
+content-type: application/json
+
+{
+  "invoiceNumber": "INV-2026-001",
+  "customerName": "Rahul Sharma",
+  "customerPhone": "9876543210",
+  "customerGSTIN": "24ABCDE1234F1Z5",
+  "customerState": "Gujarat",
+  "sellerState": "Gujarat",
+  "items": [
+    {
+      "product": "6b1e3167b557fb51432b6b1f",
+      "productName": "Dell Inspiron Laptop",
+      "quantity": 2,
+      "price": 55000,
+      "gstRate": 18,
+      "taxableAmount": 110000,
+      "gstAmount": 19800,
+      "totalAmount": 129800
+    },
+    {
+      "product": "6b1e3173b557fb51432b6b20",
+      "productName": "Logitech Wireless Mouse",
+      "quantity": 1,
+      "price": 800,
+      "gstRate": 18,
+      "taxableAmount": 800,
+      "gstAmount": 144,
+      "totalAmount": 944
+    }
+  ],
+  "subtotal": 110800,
+  "discount": 0,
+  "taxableAmount": 110800,
+  "cgst": 9972,
+  "sgst": 9972,
+  "igst": 0,
+  "grandTotal": 130744,
+  "paymentStatus": "Paid"
+}
